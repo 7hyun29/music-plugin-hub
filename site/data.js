@@ -687,7 +687,7 @@ window.PLUGIN_DATA = {
      "formats": [
       "VST3"
      ],
-     "version": "File"
+     "version": ""
     }
    },
    "license": "",
