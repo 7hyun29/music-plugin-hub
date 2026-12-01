@@ -31,7 +31,7 @@
       "id": "reaktor-6"
     },
     {
-      "regex": "^Synthesizer V Studio 2",
+      "regex": "^Synthesizer ?V ?Studio ?2",
       "id": "synthesizer-v-studio-2"
     },
     {
@@ -76,6 +76,11 @@
     }
   ],
   "plugins": {
+    "13x-aurora": {
+      "name": "13x Aurora",
+      "vendor": "13x Audio",
+      "type": "기타"
+    },
     "aas-player": {
       "name": "AAS Player",
       "vendor": "Applied Acoustics Systems",
@@ -106,6 +111,11 @@
       "vendor": "Ample Sound",
       "type": "가상악기"
     },
+    "alicias-keys": {
+      "name": "Alicia's Keys",
+      "vendor": "Native Instruments",
+      "type": "Kontakt 라이브러리"
+    },
     "bitspeek": {
       "name": "Bitspeek",
       "vendor": "Sonic Charge",
@@ -120,6 +130,11 @@
       "name": "Codec",
       "vendor": "Lese",
       "type": "이펙트"
+    },
+    "colony": {
+      "name": "Colony",
+      "vendor": "13x Audio",
+      "type": "기타"
     },
     "cuba": {
       "name": "Cuba",

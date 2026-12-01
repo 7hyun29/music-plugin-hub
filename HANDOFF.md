@@ -4,7 +4,7 @@
 마지막 갱신: 2026-11-25
 
 ## 현재 상태 한 줄
-Mac·Windows 스캔 모두 반영(전체 65개: 양쪽 8, Windows만 18, Mac만 39) + 리뷰 반영 + 아이콘. 다음은 종류·제조사 검토와 태그·메모 입력.
+Mac(11-25)·Windows(12-01 재스캔) 반영, 전체 68개 + 리뷰 반영 + 아이콘. 다음은 종류·제조사 검토와 태그·메모 입력.
 
 ## 저장소
 - GitHub: https://github.com/7hyun29/music-plugin-hub, 브랜치 `main`
@@ -45,13 +45,14 @@ Mac·Windows 스캔 모두 반영(전체 65개: 양쪽 8, Windows만 18, Mac만 
 ## 다음 할 일
 1. (완료) Windows 스캔 반영. scan_windows.ps1은 첫 실행에서 오류 없이 동작함 (UTF-8 BOM 필요 — PowerShell 5.1 한글)
    - Windows 스캔 방법(git 없이): 바탕화면에서 `Invoke-WebRequest <raw scan_windows.ps1> -OutFile scan_windows.ps1` → `powershell -ExecutionPolicy Bypass -File .\scan_windows.ps1`
-2. 사용자에게 종류 검토받기. 확신 없어서 `기타`로 둔 것: Cymatics Dark Sky, Cymatics Pandora, Replicate, Waves(WaveShell), Sonescent Motion. 제조사 모름: MinimogueVA, Glade Studio
+2. 사용자에게 종류 검토받기. 확신 없어서 `기타`로 둔 것: Cymatics Dark Sky, Cymatics Pandora, Replicate, Waves(WaveShell), Sonescent Motion, 13x Aurora, Colony(13x Audio). 제조사 모름: MinimogueVA, Glade Studio
 3. 태그·메모는 사용자가 말하는 대로 plugins.json에 직접 입력
 
 ## Windows 스캔에서 알게 된 것
 - Windows Kontakt 라이브러리는 레지스트리에서 7개 잡힘 (F: 드라이브). Mac은 Abbey Road Two 하나뿐
 - VEP는 Windows 이름에 ` x64`가 붙음 → patterns `^Vienna Ensemble Pro`로 묶임. Windows VEP는 버전 정보 없음
 - WaveLab 버전 값 끝에 따옴표가 붙어 나옴 → import_scan.py에서 제거
+- 12-01 재스캔: Synth V AAX 이름이 붙여쓰기(SynthesizerVStudio2) → pattern `^Synthesizer ?V ?Studio ?2`. Windows는 파일명이 'Plugin'(Mac은 'Pro')인데 같은 항목으로 묶음
 - NTKDaemon(NI 백그라운드 서비스)은 ignore. Massive X Factory Library는 Massive X에 묶음
 
 ## Mac 스캔에서 알게 된 것

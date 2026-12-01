@@ -3,9 +3,26 @@ window.PLUGIN_DATA = {
  "version": 2,
  "scans": {
   "mac": "2026-11-25",
-  "windows": "2026-11-25"
+  "windows": "2026-12-01"
  },
  "plugins": [
+  {
+   "id": "13x-aurora",
+   "name": "13x Aurora",
+   "vendor": "13x Audio",
+   "type": "기타",
+   "installs": {
+    "windows": {
+     "formats": [
+      "VST3"
+     ],
+     "version": "1.7.0"
+    }
+   },
+   "license": "",
+   "tags": [],
+   "note": ""
+  },
   {
    "id": "aas-player",
    "name": "AAS Player",
@@ -140,6 +157,21 @@ window.PLUGIN_DATA = {
    "note": ""
   },
   {
+   "id": "alicias-keys",
+   "name": "Alicia's Keys",
+   "vendor": "Native Instruments",
+   "type": "Kontakt 라이브러리",
+   "installs": {
+    "windows": {
+     "formats": [],
+     "version": ""
+    }
+   },
+   "license": "",
+   "tags": [],
+   "note": ""
+  },
+  {
    "id": "bitspeek",
    "name": "Bitspeek",
    "vendor": "Sonic Charge",
@@ -189,6 +221,23 @@ window.PLUGIN_DATA = {
       "AAX"
      ],
      "version": "2.1.1"
+    }
+   },
+   "license": "",
+   "tags": [],
+   "note": ""
+  },
+  {
+   "id": "colony",
+   "name": "Colony",
+   "vendor": "13x Audio",
+   "type": "기타",
+   "installs": {
+    "windows": {
+     "formats": [
+      "VST3"
+     ],
+     "version": "2.0.0"
     }
    },
    "license": "",
@@ -1017,6 +1066,13 @@ window.PLUGIN_DATA = {
    "vendor": "Dreamtonics",
    "type": "보컬",
    "installs": {
+    "windows": {
+     "formats": [
+      "VST3",
+      "AAX"
+     ],
+     "version": "2.3.0"
+    },
     "mac": {
      "formats": [
       "VST3",
@@ -1197,6 +1253,12 @@ window.PLUGIN_DATA = {
    "vendor": "Waves",
    "type": "유틸",
    "installs": {
+    "windows": {
+     "formats": [
+      "VST2"
+     ],
+     "version": "17.1.42.50"
+    },
     "mac": {
      "formats": [
       "VST2"
@@ -1214,6 +1276,13 @@ window.PLUGIN_DATA = {
    "vendor": "Waves",
    "type": "기타",
    "installs": {
+    "windows": {
+     "formats": [
+      "VST3",
+      "AAX"
+     ],
+     "version": "17.1.42.50"
+    },
     "mac": {
      "formats": [
       "VST3",
