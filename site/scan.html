@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스캔 방법 · 음악 플러그인 허브</title>
+<link rel="icon" type="image/png" href="icons/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="doc">
+<header class="title-row doc-head">
+  <h1><img class="logo" src="icons/logo.png" alt="" width="24" height="24">스캔 방법</h1>
+  <a class="chip link-chip" href="index.html">← 목록으로</a>
+</header>
+
+<main>
+  <section class="doc-card">
+    <h2>마지막 스캔</h2>
+    <div id="scans" class="install"></div>
+    <p class="muted">새 플러그인을 설치했거나 지웠을 때 그 컴퓨터에서 다시 스캔하세요. 컴퓨터마다 따로 하고, git은 없어도 돼요.</p>
+  </section>
+
+  <section class="doc-card">
+    <h2><span class="badge loc-mac">Mac</span></h2>
+    <ol>
+      <li><kbd>⌘ + Space</kbd>를 누르고 "터미널"을 입력해서 여세요.</li>
+      <li>아래 세 줄을 붙여 넣고 실행하세요.
+<pre><code>cd ~/Desktop
+curl -O https://raw.githubusercontent.com/7hyun29/music-plugin-hub/main/scripts/scan_mac.sh
+bash scan_mac.sh</code></pre>
+      </li>
+      <li><code>완료: ○○개</code>가 나오면 바탕화면에 <strong>plugins_mac.csv</strong>가 생겨요.</li>
+    </ol>
+  </section>
+
+  <section class="doc-card">
+    <h2><span class="badge loc-windows">Windows</span></h2>
+    <ol>
+      <li>시작 메뉴에서 "PowerShell"을 검색해 여세요. 관리자 권한은 필요 없어요.</li>
+      <li>아래 세 줄을 붙여 넣고 실행하세요.
+<pre><code>cd ([Environment]::GetFolderPath('Desktop'))
+Invoke-WebRequest https://raw.githubusercontent.com/7hyun29/music-plugin-hub/main/scripts/scan_windows.ps1 -OutFile scan_windows.ps1
+powershell -ExecutionPolicy Bypass -File .\scan_windows.ps1</code></pre>
+      </li>
+      <li><code>완료: ○○개</code>가 나오면 바탕화면에 <strong>plugins_windows.csv</strong>가 생겨요.</li>
+    </ol>
+  </section>
+
+  <section class="doc-card">
+    <h2>그다음</h2>
+    <p>CSV를 Claude 대화에 첨부하면 사이트에 반영돼요. 한 대만 해도, 둘 다 해도 돼요.</p>
+    <ul>
+      <li>스캔한 컴퓨터의 설치 기록만 새로 바뀌고, 다른 컴퓨터 기록은 그대로예요.</li>
+      <li>직접 정한 종류·태그·메모는 유지돼요.</li>
+      <li>새로 깐 플러그인은 추가되고, 사라진 플러그인은 바로 지우지 않고 목록으로 알려줘요.</li>
+    </ul>
+  </section>
+
+  <section class="doc-card">
+    <h2>참고</h2>
+    <ul>
+      <li>두 번째부터는 마지막 줄(실행)만 하면 돼요. 바탕화면에 스크립트가 남아 있어요. 스크립트가 바뀌었다고 들었을 때만 다시 받으세요.</li>
+      <li>반영이 끝나면 바탕화면의 스크립트와 CSV는 지워도 돼요.</li>
+      <li>스크립트는 플러그인 폴더를 읽기만 하고 아무것도 바꾸지 않아요. 설치 경로는 사이트에 올라가지 않아요.</li>
+    </ul>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  'use strict';
+  // 마지막 스캔 날짜 (data/plugins.json의 scans)
+  var scans = (window.PLUGIN_DATA && window.PLUGIN_DATA.scans) || {};
+  var el = document.getElementById('scans');
+  [['windows', 'Windows'], ['mac', 'Mac']].forEach(function (m) {
+    var g = document.createElement('span');   // 배지와 날짜가 줄바꿈으로 갈라지지 않게 묶음
+    g.className = 'scan-date';
+    var b = document.createElement('span');
+    b.className = 'badge loc-' + m[0];
+    b.textContent = m[1];
+    var d = document.createElement('span');
+    d.className = 'ver';
+    d.textContent = scans[m[0]] || '아직 안 함';
+    g.appendChild(b); g.appendChild(d); el.appendChild(g);
+  });
+
+  // 명령어 복사 버튼 (팝업 없이 버튼 글자로만 알림)
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip copy';
+    btn.textContent = '복사';
+    btn.setAttribute('aria-label', '명령어 복사');
+    btn.addEventListener('click', function () {
+      var text = pre.querySelector('code').textContent;
+      function done(ok) {
+        btn.textContent = ok ? '복사됨' : '직접 선택해 복사하세요';
+        setTimeout(function () { btn.textContent = '복사'; }, 1500);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      } else {
+        // 파일로 열었을 때 등 clipboard API를 못 쓰는 경우
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+    });
+    // 긴 명령어를 가로로 밀어도 버튼은 제자리에 있게 pre 바깥 틀에 붙임
+    var wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(pre);
+    wrap.appendChild(btn);
+  });
+})();
+</script>
+</body>
+</html>

@@ -120,7 +120,7 @@ PY
 
 # 빌드 확인: data.js 생성 + 화면 파일 존재
 bash build.sh || exit 1
-for f in site/index.html site/style.css site/app.js site/data.js; do
+for f in site/index.html site/scan.html site/style.css site/app.js site/data.js; do
   [ -s "$f" ] || { echo "FAIL: $f 없음"; exit 1; }
 done
 # 아이콘: app.js가 쓰는 파일이 모두 있는지

@@ -105,6 +105,30 @@ td.name .tags { margin-top: 4px; font-weight: 400; }
 
 .empty { color: var(--muted); padding: 48px 0; text-align: center; }
 
+/* 링크처럼 쓰는 칩 (스캔 방법, 목록으로) */
+.link-chip { display: inline-flex; align-items: center; text-decoration: none; color: var(--accent); margin-left: auto; }
+.link-chip:hover { color: var(--text); }
+
+/* 스캔 방법 페이지 */
+body.doc { max-width: 800px; }
+.doc-head { margin-bottom: 16px; }
+.doc main { display: flex; flex-direction: column; gap: 12px; }
+.doc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 16px; }
+.doc-card h2 { font-size: 15px; margin: 0 0 8px; }
+.doc-card p { margin: 8px 0 0; }
+.doc-card ol, .doc-card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.doc-card .install { gap: 8px; }
+.code-wrap { position: relative; margin-top: 8px; }
+.doc pre {
+  margin: 0; padding: 12px 72px 12px 12px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-ctl);
+  overflow-x: auto; font-size: 12px; line-height: 1.7;
+}
+.code-wrap .copy { position: absolute; top: 4px; right: 4px; color: var(--text); }
+.scan-date { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; margin-right: 8px; }
+.doc code, .doc kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.doc :not(pre) > code, .doc kbd { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; font-size: 12px; }
+
 /* 좁은 화면 (DAW 옆 작은 창, 휴대폰): 검색과 결과가 먼저 보이게 필터를 한 줄씩 가로로 */
 @media (max-width: 640px) {
   body { padding: 12px; }
