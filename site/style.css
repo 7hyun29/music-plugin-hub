@@ -105,8 +105,13 @@ td.name .tags { margin-top: 4px; font-weight: 400; }
 
 .empty { color: var(--muted); padding: 48px 0; text-align: center; }
 
+/* 필터 아래 오른쪽: 목록 복사·표 복사·스캔 방법 */
+.foot-actions { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+#copy-text, #copy-table { color: var(--text); }
+
 /* 링크처럼 쓰는 칩 (스캔 방법, 목록으로) */
-.link-chip { display: inline-flex; align-items: center; text-decoration: none; color: var(--accent); margin-left: auto; }
+.link-chip { display: inline-flex; align-items: center; text-decoration: none; color: var(--accent); }
+.doc-head .link-chip { margin-left: auto; }
 .link-chip:hover { color: var(--text); }
 
 /* 스캔 방법 페이지 */

@@ -210,6 +210,7 @@
     renderChips('f-tag', 'tag', Array.from(state.tag).map(function (t) { return [t, t]; }), tokens);
 
     var list = sorted(PLUGINS.filter(function (p) { return matches(p, tokens); }), tokens);
+    shown = list;
     $('count').textContent = list.length === PLUGINS.length
       ? '전체 ' + PLUGINS.length + '개'
       : PLUGINS.length + '개 중 ' + list.length + '개';
@@ -228,6 +229,72 @@
     } else {
       $('list').innerHTML = state.view === 'table' ? renderTable(list) : renderCards(list);
     }
+  }
+
+  // ---------- 목록 복사 (지금 화면에 보이는 목록, 보이는 순서대로) ----------
+  var shown = [];
+
+  function filterSummary() {
+    var parts = [];
+    if (state.q) parts.push('검색 "' + state.q + '"');
+    [['type', '종류'], ['loc', '설치 위치'], ['fmt', '포맷'], ['tag', '태그']].forEach(function (g) {
+      if (state[g[0]].size) {
+        parts.push(g[1] + ' ' + Array.from(state[g[0]]).map(function (v) { return LOC_LABEL[v] || v; }).join('/'));
+      }
+    });
+    return parts.join(', ');
+  }
+  function installText(p) {
+    return machinesOf(p).map(function (m) {
+      var r = p.installs[m];
+      var fm = (r.formats || []).join(', ') || '포맷 없음';
+      return LOC_LABEL[m] + ': ' + fm + (r.version ? ' ' + r.version : '');
+    }).join(' / ');
+  }
+  function asText(list) {
+    var sum = filterSummary();
+    var head = '음악 플러그인 목록 ' + list.length + '개' + (sum ? ' (' + sum + ')' : '');
+    return [head].concat(list.map(function (p) {
+      var line = '- ' + p.name + ' (' + p.vendor + ', ' + p.type + ') — ' + installText(p);
+      if (p.tags && p.tags.length) line += ' · 태그: ' + p.tags.join(', ');
+      if (p.note) line += ' · 메모: ' + p.note;
+      return line;
+    })).join('\n');
+  }
+  // 엑셀·구글 시트에 붙이면 칸이 나뉘는 탭 구분 형식
+  function asTable(list) {
+    function cell(v) { return String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' '); }
+    var rows = [['이름', '제조사', '종류', 'Windows 포맷', 'Windows 버전', 'Mac 포맷', 'Mac 버전', '태그', '메모']];
+    list.forEach(function (p) {
+      var w = p.installs.windows, m = p.installs.mac;
+      rows.push([p.name, p.vendor, p.type,
+        w ? (w.formats || []).join(' ') || '설치됨' : '', w ? w.version : '',
+        m ? (m.formats || []).join(' ') || '설치됨' : '', m ? m.version : '',
+        (p.tags || []).join(', '), p.note]);
+    });
+    return rows.map(function (r) { return r.map(cell).join('\t'); }).join('\n');
+  }
+  function copyText(text, btn) {
+    // 원래 글자는 처음 한 번만 저장 (1.5초 안에 다시 눌러도 "복사됨"에 갇히지 않게)
+    if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+    function done(ok) {
+      // 팝업 없이 버튼 글자로만 알림 (design.md)
+      btn.textContent = ok ? '복사됨 (' + shown.length + '개)' : '복사 실패';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.textContent = btn.dataset.label; }, 1500);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      return;
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    btn.focus();
+    done(ok);
   }
 
   // 다시 그린 뒤에도 같은 버튼에 포커스를 돌려준다 (키보드로 연속 선택·정렬 가능하게)
@@ -251,6 +318,8 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest('button');
     if (!t || t.disabled) return;
+    if (t.id === 'copy-text') { copyText(asText(shown), t); return; }
+    if (t.id === 'copy-table') { copyText(asTable(shown), t); return; }
     var key = focusKey(t);
     if (t.dataset.group) {
       var set = state[t.dataset.group];
